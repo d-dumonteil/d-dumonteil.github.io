@@ -372,24 +372,38 @@
             <div class="project-label">Quantitative finance</div>
             <div class="project-when">Sep 2025 – Jun 2026</div>
         </div>
-        <h3>Volatility Forecasting &amp; Portfolio Optimization with Neural Networks</h3>
-        <div class="project-context">École Centrale de Lyon · supervised by Christian De Peretti</div>
+        <h3>Neural vs Econometric Covariance Forecasting for Portfolio Allocation</h3>
+        <div class="project-context">École Centrale de Lyon · with Adam El Jattari · supervised by Christian De Peretti</div>
         <p>
-            Multivariate BEKK-GJR(1,1) GARCH versus neural architectures (MLP, LSTM) for conditional volatility and covariance forecasting,
-            trained by maximum likelihood and QLIKE loss. A multivariate LSTM (MLSTM) predicts the covariance matrix through a Cholesky
-            parametrisation to guarantee positive definiteness. Tested on the CAC 40 across three regimes (2008, 2015, 2024) and NIFTY 100 intraday data,
-            with Minimum-Variance, Risk-Parity and Sharpe-optimal portfolios under transaction costs (OSQP, CVXPY).
+            Does a neural network forecast the covariance of stock returns better than a multivariate GARCH, and does it
+            change the portfolio once transaction costs are paid? A BEKK-GJR(1,1) estimated by maximum likelihood
+            (Numba-compiled) is compared with a multivariate LSTM that outputs the full covariance matrix through its
+            Cholesky factor, positive-definite by construction.
+        </p>
+        <p>
+            Out of sample on 3 groups of CAC 40 stocks and three regimes (2008, 2015, 2024), the multivariate LSTM beats
+            BEKK-GJR in likelihood in 6 of 8 configurations, significantly in all three 2008 windows (Diebold-Mariano test),
+            and its minimum-variance portfolio trades 2.9× less for the same volatility. Adam El Jattari led the univariate
+            MLP/LSTM models and the NIFTY 100 realised-volatility study.
         </p>
         <div class="tag-container">
             <span class="tag">PyTorch</span>
             <span class="tag">BEKK-GJR</span>
             <span class="tag">LSTM</span>
             <span class="tag">Cholesky</span>
+            <span class="tag">Numba</span>
             <span class="tag">CVXPY / OSQP</span>
+            <span class="tag">Streamlit</span>
         </div>
         <div class="project-links">
             <a href="https://github.com/d-dumonteil/Volatility" target="_blank" rel="noopener" class="dark-button">
                 <i class="fa-brands fa-github" aria-hidden="true"></i> Code
+            </a>
+            <a href="https://github.com/d-dumonteil/Volatility/blob/main/docs/rapport_PE28.pdf" target="_blank" rel="noopener" class="dark-button">
+                <i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Report (FR)
+            </a>
+            <a href="https://projetetude28.streamlit.app/" target="_blank" rel="noopener" class="dark-button">
+                <i class="fa-solid fa-play" aria-hidden="true"></i> Demo
             </a>
         </div>
     </article>
